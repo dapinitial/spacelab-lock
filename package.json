@@ -1,0 +1,20 @@
+{
+  "name": "spacelab-lock",
+  "version": "1.0.0",
+  "description": "The 2014 davidpuerto.com combination lock, rebuilt: three SVG dials around a seconds clock, a WebGL metaball field, a glass bezel in three.js, and a GSAP blast when the combination is right. One source for every site that mounts it.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": "github:dapinitial/spacelab-lock",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/spacelab-lock.js",
+    "./spacelab-lock.css": "./src/spacelab-lock.css",
+    "./glass": "./src/spacelab-glass.js"
+  },
+  "peerDependencies": {
+    "gsap": "^3.13.0",
+    "three": "^0.170.0"
+  }
+}
