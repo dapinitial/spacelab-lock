@@ -16,7 +16,8 @@ import 'spacelab-lock/spacelab-lock.css';  // its styles
 
 ```html
 <spacelab-lock enter-href="/somewhere">
-<!-- or go-href="/somewhere": no reveal panel, the page goes straight there once the lock blows -->
+<!-- or go-href="/somewhere": no reveal panel, the page goes straight there once the lock blows;
+     add go-image="/first-frame.webp" to dissolve through the smoke into that picture first -->
   <!-- optional: a child with slot="prize" spins in once the lock opens -->
 </spacelab-lock>
 ```

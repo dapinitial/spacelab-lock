@@ -10,6 +10,8 @@ spacelab-lock {
 }
 spacelab-lock canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 spacelab-lock .sl-blast { pointer-events: none; z-index: 3; }
+/* go-image: the picture behind the lock, coming up under the smoke (same layer, under the blast) */
+spacelab-lock .sl-through { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; background: #000 center / cover no-repeat; will-change: opacity, transform; }
 
 spacelab-lock .sl-stage {
   position: absolute;

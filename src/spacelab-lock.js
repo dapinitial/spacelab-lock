@@ -10,6 +10,8 @@
 // Every dial is a real slider: drag it around, or use the arrow keys.
 // enter-href="/somewhere" adds an [ ENTER ] link to the reveal.
 // go-href="/somewhere" skips the reveal: once the lock has blown, the page goes straight there.
+// go-image="/first-frame.webp" (with go-href) dissolves through the smoke into that picture first, so the
+// page behind the lock (opening on the same picture) arrives without a cut.
 // A child with slot="prize" is held back until the lock opens, then spins in
 // under the reveal. If the prize has an .audio element (a <mixtape-deck>), the
 // field listens to it: the kick swells the blobs, the bass deepens the glow,
@@ -386,6 +388,7 @@ class SpacelabLock extends HTMLElement {
         }).join('')}</p>
         <button type="button" class="sl-hint">Need a hint?</button>
       </div>
+      ${this.getAttribute('go-image') ? '<div class="sl-through" aria-hidden="true"></div>' : ''}
       <canvas class="sl-blast" aria-hidden="true"></canvas>
       <div class="sl-panel" hidden>
         <svg class="sl-ghost" viewBox="-320 -320 640 640" aria-hidden="true">
@@ -630,9 +633,12 @@ class SpacelabLock extends HTMLElement {
     const all = (s) => [...this.querySelectorAll(s)];
     q('.sl-status').textContent = 'Unlocked.';
     q('.sl-hint').hidden = true;
+    const through = q('.sl-through'), image = this.getAttribute('go-image');
+    if (through && image) { const pic = new Image(); pic.src = image; through.style.backgroundImage = `url("${image}")`; }
 
     if (this.reduced) {
       all('.sl-slot').forEach((s) => s.classList.add('lit'));
+      if (through) { gsap.to(through, { opacity: 1, duration: 0.6, delay: 0.6, onComplete: () => this.#go() }); return; }
       gsap.to(q('.sl-stage'), { opacity: 0, duration: 0.6, delay: 0.6, onComplete: () => (this.#go() || this.#showPanel(true)) });
       return;
     }
@@ -671,6 +677,14 @@ class SpacelabLock extends HTMLElement {
     tl.to(q('.sl-lockbox'), { scale: 0, opacity: 0, rotation: 30, duration: 1.1, ease: 'power3.in' }, 3.1);
     tl.to([q('.sl-status'), q('.sl-readout')], { opacity: 0, duration: 0.4 }, 3.1);
     // 5. the panel swings in
+    if (through) {
+      // 5. through the smoke: the picture behind the lock comes up under it, settling as a camera would,
+      // then the smoke thins away and the page behind takes over on the same picture
+      tl.fromTo(through, { opacity: 0, scale: 1.07 }, { opacity: 1, scale: 1, duration: 1.8, ease: 'power2.inOut' }, 2.9);
+      tl.to(q('.sl-blast'), { opacity: 0, duration: 1.1, ease: 'power1.in' }, 3.7);
+      tl.add(() => this.#go(), 4.85);
+      return;
+    }
     tl.add(() => this.#go() || this.#showPanel(false), 3.9);
   }
 
