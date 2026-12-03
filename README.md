@@ -16,6 +16,7 @@ import 'spacelab-lock/spacelab-lock.css';  // its styles
 
 ```html
 <spacelab-lock enter-href="/somewhere">
+<!-- or go-href="/somewhere": no reveal panel, the page goes straight there once the lock blows -->
   <!-- optional: a child with slot="prize" spins in once the lock opens -->
 </spacelab-lock>
 ```

@@ -9,6 +9,7 @@
 // fragment shader for the field and the blast, GSAP for the choreography.
 // Every dial is a real slider: drag it around, or use the arrow keys.
 // enter-href="/somewhere" adds an [ ENTER ] link to the reveal.
+// go-href="/somewhere" skips the reveal: once the lock has blown, the page goes straight there.
 // A child with slot="prize" is held back until the lock opens, then spins in
 // under the reveal. If the prize has an .audio element (a <mixtape-deck>), the
 // field listens to it: the kick swells the blobs, the bass deepens the glow,
@@ -632,7 +633,7 @@ class SpacelabLock extends HTMLElement {
 
     if (this.reduced) {
       all('.sl-slot').forEach((s) => s.classList.add('lit'));
-      gsap.to(q('.sl-stage'), { opacity: 0, duration: 0.6, delay: 0.6, onComplete: () => this.#showPanel(true) });
+      gsap.to(q('.sl-stage'), { opacity: 0, duration: 0.6, delay: 0.6, onComplete: () => (this.#go() || this.#showPanel(true)) });
       return;
     }
 
@@ -670,7 +671,15 @@ class SpacelabLock extends HTMLElement {
     tl.to(q('.sl-lockbox'), { scale: 0, opacity: 0, rotation: 30, duration: 1.1, ease: 'power3.in' }, 3.1);
     tl.to([q('.sl-status'), q('.sl-readout')], { opacity: 0, duration: 0.4 }, 3.1);
     // 5. the panel swings in
-    tl.add(() => this.#showPanel(false), 3.9);
+    tl.add(() => this.#go() || this.#showPanel(false), 3.9);
+  }
+
+  // go-href: no panel, straight on to the page behind the lock
+  #go() {
+    const href = this.getAttribute('go-href');
+    if (!href) return false;
+    location.assign(href);
+    return true;
   }
 
   #showPanel(instant) {
